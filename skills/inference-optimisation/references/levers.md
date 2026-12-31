@@ -13,6 +13,7 @@ The numbers come from real hill-climbs (see the README's results). Use them as p
   - Mesa 26.2.8 → 26.3.2, same llama.cpp Vulkan build: prefill 545 → 651 tok/s at 2.8K and 491 → 572 at 21.5K; decode unchanged.
   - llama.cpp Vulkan, two weeks newer: prefill 646 → 418 tok/s at 2.8K and 567 → 398 at 21.5K, with decode +5%, inside noise. A decode-only check would have missed it.
   - Intel compute-runtime 26.31 → 26.44, OpenVINO Model Server: +16% prefill at 2.8K in one pair, -3% in a second pair with mmap off. One run on the old version is not enough to accept an update.
+- **[G] Read what was merged upstream since your build, not only the release notes.** List the merged pull requests of the engine and its runtime that touch your device, your architecture (MoE, linear attention, speculative decoding) and your weight format. Check which ones your build lacks: in a full clone, `git merge-base --is-ancestor <merge commit> <build commit>`, then search the log for the pull request number, because a backport has another hash. If a full update changes too much, cherry-pick them with their prerequisites onto the commit you run, rebuild the parts that must match, check the outputs, and measure each one like any lever. Drop a local patch only once your build contains the merged version and it covers yours.
 - **[G] Change one layer at a time and keep the old one installed** (second build directory, pinned image). Measure decode and prefill.
 - **[G] Rerun the controls after any update.** Older ledger lines are no longer valid controls.
 
